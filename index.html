@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Limusinas Dream Cars</title>
+<meta name="description" content="Alquiler de limusinas en Madrid y Guadalajara. Bodas, despedidas y celebraciones. Catorce años y licencia VTC oficial de la Comunidad de Madrid.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Limusinas Dream Cars — Madrid y Guadalajara">
+<meta property="og:description" content="Bodas, despedidas y celebraciones. Catorce años de trayectoria y licencia VTC oficial de la Comunidad de Madrid.">
+<meta property="og:image" content="assets/hero-night-desktop.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600&family=Manrope:wght@300;400;500;800&display=swap">
+<style>
+:root{
+  --night:#050507;
+  --paper:#F6F4EF;
+  --ice:#A9CBE6;
+  --smoke:#8E9099;
+  --display:"Fraunces",Georgia,"Times New Roman",serif;
+  --body:"Manrope",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --pad:clamp(22px,6vw,90px);
+}
+*{box-sizing:border-box;}
+html{-webkit-text-size-adjust:100%;}
+body{
+  margin:0;background:var(--night);color:var(--paper);
+  font-family:var(--body);font-weight:300;line-height:1.55;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+img{display:block;max-width:100%;height:auto;}
+a{color:inherit;text-decoration:none;}
+:focus-visible{outline:2px solid var(--ice);outline-offset:4px;}
+
+.top{
+  position:fixed;top:0;left:0;right:0;z-index:70;
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:16px var(--pad);
+}
+.brand{display:flex;align-items:center;gap:12px;}
+.brand img{width:clamp(120px,15vw,180px);filter:drop-shadow(0 2px 10px rgba(0,0,0,.7));}
+.brand .lockup{
+  font-family:var(--display);font-style:italic;letter-spacing:.01em;
+  font-size:clamp(13px,1.6vw,17px);color:var(--paper);
+  text-shadow:0 1px 14px rgba(0,0,0,.9),0 0 3px rgba(0,0,0,.65);
+  border-left:1px solid rgba(246,244,239,.4);padding-left:12px;line-height:1.15;
+}
+.top .go{
+  font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--paper);
+  text-shadow:0 1px 14px rgba(0,0,0,.9),0 0 3px rgba(0,0,0,.65);
+  border-bottom:1px solid rgba(246,244,239,.45);padding-bottom:3px;white-space:nowrap;
+}
+.top-right{display:flex;align-items:center;}
+.top-nav{display:none;list-style:none;margin:0;padding:0;gap:28px;align-items:center;}
+.top-nav a{
+  font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--paper);
+  text-shadow:0 1px 14px rgba(0,0,0,.9),0 0 3px rgba(0,0,0,.65);opacity:.82;
+}
+.top-nav a:hover{opacity:1;color:var(--ice);}
+@media(min-width:900px){
+  .top-nav{display:flex;}
+  .top .go{margin-left:32px;}
+}
+.prog{position:fixed;top:0;left:0;height:2px;width:0;background:var(--ice);z-index:90;}
+
+.panel{position:relative;min-height:100svh;overflow:hidden;display:grid;align-items:end;}
+@supports not (height:100svh){.panel{min-height:100vh;}}
+.panel > .shot{position:absolute;inset:0;}
+.panel > .shot img{
+  width:100%;height:100%;object-fit:cover;
+  transform:scale(1.11);transition:transform 2.6s cubic-bezier(.16,1,.3,1);
+}
+.panel.in > .shot img{transform:scale(1);}
+.panel > .shot::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(5,5,7,.62) 0%,rgba(5,5,7,.12) 36%,rgba(5,5,7,.74) 78%,var(--night) 100%);
+}
+.copy{position:relative;padding:clamp(70px,16vh,190px) var(--pad) clamp(54px,10vh,120px);width:100%;
+  background:linear-gradient(180deg,rgba(5,5,7,0) 0%,rgba(5,5,7,.34) 16%,rgba(5,5,7,.76) 34%,rgba(5,5,7,.92) 62%,rgba(5,5,7,.96) 100%);}
+
+.word{
+  font-family:var(--display);font-weight:600;
+  font-size:clamp(38px,9vw,158px);line-height:.94;letter-spacing:-.02em;
+  margin:0;text-transform:uppercase;text-shadow:0 1px 24px rgba(5,5,7,.65);
+  opacity:0;transform:translateY(36px);
+  transition:opacity 1.05s cubic-bezier(.16,1,.3,1) .12s,transform 1.05s cubic-bezier(.16,1,.3,1) .12s;
+}
+.panel.in .word{opacity:1;transform:none;}
+.word em{display:block;font-style:italic;text-transform:none;color:var(--ice);}
+
+.line{
+  text-shadow:0 1px 24px rgba(5,5,7,.65);
+  max-width:32ch;margin:20px 0 0;font-size:clamp(15.5px,2vw,21px);color:#D6D3CB;
+  opacity:0;transform:translateY(22px);
+  transition:opacity .9s cubic-bezier(.16,1,.3,1) .32s,transform .9s cubic-bezier(.16,1,.3,1) .32s;
+}
+.panel.in .line{opacity:1;transform:none;}
+
+.tag{
+  text-shadow:0 1px 24px rgba(5,5,7,.65);
+  display:block;font-size:11px;letter-spacing:.26em;text-transform:uppercase;
+  color:var(--ice);margin-bottom:18px;
+  opacity:0;transform:translateY(14px);transition:opacity .8s ease .05s,transform .8s ease .05s;
+}
+.panel.in .tag{opacity:1;transform:none;}
+
+.open .word{
+  font-size:clamp(34px,6.6vw,96px);line-height:1.02;text-transform:none;
+  letter-spacing:-.012em;max-width:17ch;
+}
+
+/* interlude */
+.beat{padding:clamp(90px,20vh,220px) var(--pad);display:grid;place-items:center;text-align:center;background:var(--night);}
+.beat-n{
+  font-family:var(--body);font-weight:800;letter-spacing:-.02em;
+  font-size:clamp(72px,15vw,170px);line-height:.92;color:var(--ice);
+  opacity:0;transform:translateY(28px);
+  transition:opacity 1s cubic-bezier(.16,1,.3,1),transform 1s cubic-bezier(.16,1,.3,1);
+}
+.beat.in .beat-n{opacity:1;transform:none;}
+.beat p{margin:18px auto 0;font-size:clamp(15px,2vw,20px);color:var(--smoke);max-width:28ch;
+  opacity:0;transition:opacity .9s ease .25s;}
+.beat.in p{opacity:1;}
+
+/* roll */
+.roll{padding:clamp(80px,16vh,180px) var(--pad);background:var(--night);}
+.roll ul{list-style:none;margin:0;padding:0;max-width:1500px;}
+.roll li{
+  border-top:1px solid rgba(246,244,239,.15);padding:clamp(16px,3vh,30px) 0;
+  display:flex;align-items:baseline;justify-content:space-between;gap:24px;
+  opacity:0;transform:translateY(20px);
+  transition:opacity .8s cubic-bezier(.16,1,.3,1),transform .8s cubic-bezier(.16,1,.3,1);
+}
+.roll.in li{opacity:1;transform:none;}
+.roll.in li:nth-child(2){transition-delay:.06s}
+.roll.in li:nth-child(3){transition-delay:.12s}
+.roll.in li:nth-child(4){transition-delay:.18s}
+.roll.in li:nth-child(5){transition-delay:.24s}
+.roll.in li:nth-child(6){transition-delay:.30s}
+.roll li:last-child{border-bottom:1px solid rgba(246,244,239,.15);}
+.roll b{font-family:var(--display);font-weight:600;letter-spacing:-.01em;
+  font-size:clamp(22px,4.2vw,52px);line-height:1.05;min-width:0;}
+.roll span{color:var(--smoke);font-size:clamp(13px,1.4vw,16px);text-align:right;max-width:26ch;}
+@media(max-width:640px){.roll li{flex-direction:column;align-items:flex-start;gap:6px;}.roll span{text-align:left;}}
+.roll-head,.gal-head{max-width:1500px;margin:0 auto clamp(30px,5vh,54px);}
+.gal-title{font-family:var(--display);font-weight:600;font-size:clamp(28px,3.6vw,44px);
+  line-height:1.08;margin:10px 0 0;color:var(--paper);}
+@media(min-width:900px){
+  .roll ul{display:grid;grid-template-columns:1fr 1fr;column-gap:48px;}
+  .roll li{flex-direction:column;align-items:flex-start;gap:8px;}
+  .roll span{text-align:left;max-width:34ch;}
+}
+
+/* real photo gallery — breaks the single-photo-at-a-time cinematic rhythm
+   with genuine content density for wide desktop viewports */
+.gallery{padding:clamp(70px,14vh,150px) var(--pad);background:var(--night);}
+.gal-grid{
+  max-width:1500px;margin:0 auto;
+  display:grid;grid-template-columns:repeat(2,1fr);gap:16px;
+}
+.gal-grid figure{margin:0;border-radius:4px;overflow:hidden;aspect-ratio:4/3;background:#0c0c0e;}
+.gal-grid img{width:100%;height:100%;object-fit:cover;display:block;
+  transition:transform .5s var(--ease,cubic-bezier(.22,.61,.36,1));}
+.gal-grid figure:hover img{transform:scale(1.04);}
+@media(min-width:900px){.gal-grid{grid-template-columns:repeat(4,1fr);}}
+
+/* boda-alfombra.webp is a 16:9 crop of the full toast group; a centered
+   cover-crop on a narrow phone viewport keeps only the groom's side and
+   cuts the bride out of frame entirely. Shift left so she stays in shot. */
+@media(max-width:640px){.crop-left{object-position:22% center;}}
+
+.cta{
+  display:inline-flex;align-items:center;gap:11px;margin-top:30px;
+  background:var(--ice);color:#08131C;font-family:var(--body);font-weight:600;
+  font-size:clamp(13px,1.5vw,15px);letter-spacing:.08em;text-transform:uppercase;
+  padding:18px 32px;
+  opacity:0;transform:translateY(18px);
+  transition:opacity .9s ease .45s,transform .9s ease .45s,background .2s;
+}
+.panel.in .cta{opacity:1;transform:none;}
+.cta:hover{background:var(--paper);}
+.cta svg{width:18px;height:18px;fill:currentColor;flex:none;}
+.alt{display:block;margin-top:16px;font-size:15px;color:var(--smoke);opacity:0;transition:opacity .9s ease .6s;}
+.panel.in .alt{opacity:1;}
+.alt a{border-bottom:1px solid rgba(246,244,239,.3);}
+
+.foot{
+  padding:clamp(50px,8vh,80px) var(--pad) calc(clamp(30px,5vh,50px) + env(safe-area-inset-bottom));
+  border-top:1px solid rgba(246,244,239,.13);background:var(--night);
+  font-size:14px;color:var(--smoke);
+}
+.foot-grid{
+  max-width:1500px;margin:0 auto;
+  display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:36px;
+  padding-bottom:clamp(30px,5vh,50px);
+}
+.foot-col h3{
+  font-family:var(--display);font-weight:600;font-size:16px;color:var(--paper);
+  margin:0 0 14px;letter-spacing:.01em;
+}
+.foot-col p{margin:0 0 8px;line-height:1.6;}
+.foot-col ul{list-style:none;margin:0;padding:0;}
+.foot-col li{margin-bottom:8px;}
+.foot a{border-bottom:1px solid rgba(246,244,239,.22);padding-bottom:2px;}
+.foot a:hover{color:var(--ice);}
+.foot-bottom{
+  max-width:1500px;margin:0 auto;padding-top:22px;border-top:1px solid rgba(246,244,239,.1);
+  display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;font-size:12.5px;
+}
+@media(max-width:760px){.foot-grid{grid-template-columns:1fr;gap:30px;}}
+
+@media(prefers-reduced-motion:reduce){
+  .word,.line,.tag,.beat-n,.beat p,.roll li,.cta,.alt{opacity:1!important;transform:none!important;transition:none!important;}
+  .panel > .shot img{transform:none!important;transition:none!important;}
+}
+</style>
+</head>
+<body>
+
+<div class="prog" id="prog"></div>
+
+<header class="top">
+  <span class="brand">
+    <img src="assets/logo-dreamcars.webp" alt="Limusinas Dream Cars" width="640" height="128">
+    <span class="lockup" aria-hidden="true">Limusinas<br>Dream Cars</span>
+  </span>
+  <div class="top-right">
+    <ul class="top-nav">
+      <li><a href="#bodas">Bodas</a></li>
+      <li><a href="#despedidas">Despedidas</a></li>
+      <li><a href="#madrid">Madrid de noche</a></li>
+      <li><a href="#galeria">Galería</a></li>
+      <li><a href="#ocasiones">Ocasiones</a></li>
+    </ul>
+    <a class="go" href="https://wa.me/34605868391?text=Hola%2C%20quer%C3%ADa%20informaci%C3%B3n%20sobre%20el%20alquiler%20de%20limusina">Reservar</a>
+  </div>
+</header>
+
+<section class="panel open">
+  <div class="shot"><picture>
+    <source media="(max-width:640px)" srcset="assets/hero-night-mobile.webp">
+    <img src="assets/hero-night-desktop.webp" alt="Limusina blanca junto a la Puerta de Alcalá de noche" fetchpriority="high" width="1550" height="520">
+  </picture></div>
+  <div class="copy">
+    <span class="tag">Madrid · Guadalajara</span>
+    <h1 class="word">La noche empieza cuando se abre la puerta.</h1>
+    <p class="line">Catorce años llevando celebraciones por Madrid. Licencia VTC oficial de la Comunidad de Madrid.</p>
+  </div>
+</section>
+
+<section class="panel" id="bodas">
+  <div class="shot"><img src="assets/boda-novios.webp" alt="Novios junto a la limusina blanca el día de su boda" loading="lazy" width="1200" height="675"></div>
+  <div class="copy">
+    <span class="tag">01</span>
+    <h2 class="word">Bodas</h2>
+    <p class="line">Llegada de los novios, traslado de invitados y las fotos con el coche. Nos coordinamos con el resto del día.</p>
+  </div>
+</section>
+
+<section class="beat">
+  <div>
+    <div class="beat-n">14</div>
+    <p>años de servicio y licencia VTC oficial. Nadie del grupo tiene que conducir.</p>
+  </div>
+</section>
+
+<section class="panel" id="despedidas">
+  <div class="shot"><img src="assets/noche-globos.webp" alt="Grupo de amigas con globos dorados junto a la limusina de noche" loading="lazy" width="1000" height="1250"></div>
+  <div class="copy">
+    <span class="tag">02</span>
+    <h2 class="word">Despedidas</h2>
+    <p class="line">Champán a bordo, música y entrada a discoteca. El plan que abre la noche.</p>
+  </div>
+</section>
+
+<section class="panel" id="madrid">
+  <div class="shot"><img src="assets/noche-alcala.webp" alt="Limusina junto a la Puerta de Alcalá iluminada de noche" loading="lazy" width="1000" height="1249"></div>
+  <div class="copy">
+    <span class="tag">03</span>
+    <h2 class="word">Madrid<em>de noche</em></h2>
+    <p class="line">Recorrido por el centro histórico con paradas para fotos, a la hora que la ciudad se pone guapa.</p>
+  </div>
+</section>
+
+<section class="gallery" id="galeria">
+  <div class="gal-head">
+    <span class="tag">Galería</span>
+    <h2 class="gal-title">Momentos reales, coches reales</h2>
+  </div>
+  <div class="gal-grid">
+    <figure><img src="assets/gallery-limo-alcala.webp" alt="Limusina blanca junto a la Puerta de Alcalá de noche" loading="lazy" width="900" height="675"></figure>
+    <figure><img src="assets/gallery-despedida-grupo.webp" alt="Grupo de amigas con globos junto a la limusina y la Puerta de Alcalá" loading="lazy" width="900" height="700"></figure>
+    <figure><img src="assets/gallery-boda-pareja.webp" alt="Novios junto a la limusina el día de su boda" loading="lazy" width="750" height="506"></figure>
+    <figure><img src="assets/gallery-boda-familia.webp" alt="Familia brindando junto a la limusina en una boda" loading="lazy" width="600" height="506"></figure>
+  </div>
+</section>
+
+<section class="roll" id="ocasiones">
+  <div class="roll-head">
+    <span class="tag">Ocasiones</span>
+    <h2 class="gal-title">Para cada plan</h2>
+  </div>
+  <ul>
+    <li><b>Cumpleaños y homenajes</b><span>De una hora a la noche entera</span></li>
+    <li><b>Románticos</b><span>Paseo y champán para dos</span></li>
+    <li><b>Cenas de empresa</b><span>Ida y vuelta, sin conductor designado</span></li>
+    <li><b>Restaurantes y discotecas</b><span>Con entrada incluida en los locales que trabajamos</span></li>
+    <li><b>Publicidad y filmaciones</b><span>Vehículos para rodajes y producciones</span></li>
+    <li><b>A medida</b><span>Si no está en la lista, cuéntanoslo</span></li>
+  </ul>
+</section>
+
+<section class="panel">
+  <div class="shot"><img class="crop-left" src="assets/boda-alfombra.webp" alt="Invitados de boda sobre alfombra roja junto a la limusina" loading="lazy" width="1200" height="675"></div>
+  <div class="copy">
+    <span class="tag">5,0 ★ · 12 reseñas en Google</span>
+    <h2 class="word">¿Qué día<em>lo celebras?</em></h2>
+    <a class="cta" href="https://wa.me/34605868391?text=Hola%2C%20quer%C3%ADa%20informaci%C3%B3n%20sobre%20el%20alquiler%20de%20limusina">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.35A10 10 0 1 0 12 2m0 1.8a8.2 8.2 0 1 1-4.2 15.24l-.3-.18-3.08.8.82-3-.2-.32A8.2 8.2 0 0 1 12 3.8m-3.1 4c-.16 0-.42.06-.64.3s-.85.83-.85 2 .87 2.32 1 2.48 1.7 2.6 4.13 3.55c2.02.8 2.43.64 2.87.6s1.42-.58 1.62-1.14.2-1.04.14-1.14-.22-.16-.46-.28-1.42-.7-1.64-.78-.38-.12-.54.12-.62.78-.76.94-.28.18-.52.06a6.7 6.7 0 0 1-1.97-1.22 7.4 7.4 0 0 1-1.36-1.7c-.14-.24 0-.37.1-.49s.24-.28.36-.42.16-.24.24-.4a.44.44 0 0 0 0-.42c-.08-.12-.53-1.3-.73-1.78s-.39-.4-.53-.41z"/></svg>
+      Consultar disponibilidad
+    </a>
+    <span class="alt">o llama al <a href="tel:+34605868391">605 868 391</a></span>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="foot-grid">
+    <div class="foot-col">
+      <h3>Limusinas Dream Cars</h3>
+      <p>Catorce años llevando celebraciones por Madrid y Guadalajara. Licencia VTC oficial de la Comunidad de Madrid.</p>
+      <p>Bodas, despedidas, cumpleaños y rodajes.</p>
+    </div>
+    <div class="foot-col">
+      <h3>Contacto</h3>
+      <ul>
+        <li><a href="tel:+34605868391">605 868 391</a></li>
+        <li><a href="https://wa.me/34605868391?text=Hola%2C%20quer%C3%ADa%20informaci%C3%B3n%20sobre%20el%20alquiler%20de%20limusina">WhatsApp</a></li>
+        <li><a href="mailto:dreamcarslimusinas@gmail.com">dreamcarslimusinas@gmail.com</a></li>
+        <li><a href="https://www.facebook.com/limusinasmadrid">Facebook</a></li>
+      </ul>
+      <p>Tr.ª Barca, 25D · 19208 Alovera, Guadalajara</p>
+    </div>
+    <div class="foot-col">
+      <h3>Ocasiones</h3>
+      <ul>
+        <li><a href="#bodas">Bodas</a></li>
+        <li><a href="#despedidas">Despedidas</a></li>
+        <li><a href="#madrid">Madrid de noche</a></li>
+        <li><a href="#galeria">Galería</a></li>
+        <li><a href="#ocasiones">Más ocasiones</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <span>© 2026 Limusinas Dream Cars</span>
+    <span>Licencia VTC oficial · Comunidad de Madrid</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var panels=document.querySelectorAll('.panel,.beat,.roll');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+    },{threshold:.18});
+    panels.forEach(function(p){io.observe(p);});
+  } else { panels.forEach(function(p){p.classList.add('in');}); }
+  var prog=document.getElementById('prog'), tick=false;
+  addEventListener('scroll',function(){
+    if(tick) return; tick=true;
+    requestAnimationFrame(function(){
+      var h=document.documentElement.scrollHeight-innerHeight;
+      prog.style.width=(h>0?(scrollY/h)*100:0)+'%'; tick=false;
+    });
+  },{passive:true});
+})();
+</script>
+
+</body>
+</html>
